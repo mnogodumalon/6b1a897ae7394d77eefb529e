@@ -1,0 +1,16 @@
+{
+  "UmweltNewsletterDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna.mueller@beispiel.de"
+  },
+  "LaermUndGeruchsmeldungDialog.tsx": {
+    "zeitpunkt": "Wann ist es aufgetreten?",
+    "laermquelle": "z. B. Maschinen, Lkw-Verkehr",
+    "geruchsart": "z. B. Chemisch, Gas",
+    "beschreibung": "Was haben Sie wahrgenommen?",
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna.mueller@beispiel.de"
+  }
+}

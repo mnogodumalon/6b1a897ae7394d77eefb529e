@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Bürger melden Lärm- oder Geruchsbelästigungen aus dem Industriegebiet über eine öffentliche, barrierefreie Seite in drei Schritten: Was (Art, Zeitpunkt, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle oder Geruchsart, Beschreibung), Wo (Ort auf der Karte) und Wer (Name und E-Mail freiwillig, optional Anmeldung zum Umwelt-Newsletter). Der Newsletter ist eine eigene Liste, in die sich Interessierte im selben Formular eintragen. Öffentlich zeigt eine Karte alle Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen. Im Amt läuft die Karte auf einem großen Bildschirm. Die sekundengenaue Zeitangabe ist mit der Struktur nicht möglich, das Feld erfasst Minuten.",
+    "outside_users": [
+      {
+        "who": "Bürger",
+        "does": "melden Lärm oder Gerüche in drei Schritten, können sich dabei für den Newsletter eintragen und sehen die öffentliche Karte der letzten 30 Tage"
+      }
+    ],
+    "roles": [
+      "Mitarbeiter im Umweltamt"
+    ],
+    "main_tasks": [
+      "Meldungen sichten und auswerten",
+      "Karte im Amt auf dem großen Bildschirm zeigen",
+      "Newsletter-Liste pflegen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeiter im Umweltamt",
+        "role": "datenverarbeitung",
+        "apps": [
+          "laerm_und_geruchsmeldung",
+          "umwelt_newsletter"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "meldung-abgeben",
+      "purpose": "Bürger melden Lärm oder Geruch aus dem Industriegebiet in drei Schritten: Was (Art, Zeitpunkt, Stärke 1 bis 5 als Optionsfelder nebeneinander, bei Lärm die Lärmquelle, bei Geruch die Geruchsart, Beschreibung), Wo (Ort auf der Karte), Wer (Name und E-Mail freiwillig, auf Wunsch Eintrag in den Umwelt-Newsletter). Das Formular ist barrierefrei mit verständlichen Fehlermeldungen und im dunklen Modus gut lesbar.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "fields": {
+            "art": "user",
+            "zeitpunkt": "user",
+            "staerke": "user",
+            "laermquelle": "user",
+            "geruchsart": "user",
+            "beschreibung": "user",
+            "ort": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "newsletter_wunsch": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "laermquelle",
+              "when": "art",
+              "values": [
+                "laerm"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": "`laermquelle` is required by the structure — the platform demands it on every send, so the page asks it always"
+            },
+            {
+              "field": "geruchsart",
+              "when": "art",
+              "values": [
+                "geruch"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": "`geruchsart` is required by the structure — the platform demands it on every send, so the page asks it always"
+            }
+          ],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "umwelt_newsletter",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "einwilligung": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "umwelt_newsletter",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "einwilligung",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [
+          {
+            "id": "show_when:laermquelle",
+            "kind": "show_when",
+            "why": "`laermquelle` is required by the structure — the platform demands it on every send, so the page asks it always"
+          },
+          {
+            "id": "show_when:geruchsart",
+            "kind": "show_when",
+            "why": "`geruchsart` is required by the structure — the platform demands it on every send, so the page asks it always"
+          },
+          {
+            "id": "c-zeitfenster-meldung",
+            "kind": "custom",
+            "why": "the page does not check this rule before sending"
+          }
+        ],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": {
+          "entity": "laerm_und_geruchsmeldung",
+          "fields": [
+            {
+              "key": "art",
+              "required": true
+            },
+            {
+              "key": "zeitpunkt",
+              "required": true
+            },
+            {
+              "key": "staerke",
+              "required": true
+            },
+            {
+              "key": "laermquelle",
+              "required": true
+            },
+            {
+              "key": "geruchsart",
+              "required": true
+            },
+            {
+              "key": "beschreibung",
+              "required": false
+            },
+            {
+              "key": "ort",
+              "required": true
+            },
+            {
+              "key": "vorname",
+              "required": false
+            },
+            {
+              "key": "nachname",
+              "required": false
+            },
+            {
+              "key": "email",
+              "required": false
+            },
+            {
+              "key": "newsletter_wunsch",
+              "required": false
+            }
+          ],
+          "systemFields": [],
+          "deviceFields": [],
+          "keyField": null,
+          "ref": null
+        },
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `meldung-abgeben` — you draw its view\nBürger melden Lärm oder Geruch aus dem Industriegebiet in drei Schritten: Was (Art, Zeitpunkt, Stärke 1 bis 5 als Optionsfelder nebeneinander, bei Lärm die Lärmquelle, bei Geruch die Geruchsart, Beschreibung), Wo (Ort auf der Karte), Wer (Name und E-Mail freiwillig, auf Wunsch Eintrag in den Umwelt-Newsletter). Das Formular ist barrierefrei mit verständlichen Fehlermeldungen und im dunklen Modus gut lesbar.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Das Umweltamt unserer Kreisstadt möchte Beschwerden über Lärm und Gerüche aus dem Industriegebiet online annehmen. Das Formular muss barrierefrei nach BITV sein (Screenreader, nur Tastatur, verständliche Fehlermeldungen) und auch im dunklen Modus der Plattform gut lesbar, viele ältere Bürger nutzen das. Bitte in drei Schritten: Was – Wo – Wer. Angaben: Art (Lärm oder Geruch), der Zeitpunkt sekundengenau (wir gleichen mit unseren Messstationen ab), die Stärke von 1 bis 5 als Optionsfelder nebeneinander, Ort auf der Karte, Beschreibung; bei Lärm zusätzlich die Lärmquelle (Pflicht), bei Geruch die Geruchsart (Pflicht). Name und E-Mail freiwillig. Wer will, kann sich im selben Formular gleich für unseren Umwelt-Newsletter eintragen, der ist eine eigene Liste. Öffentlich eine Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen; im Amt läuft die Karte auf einem großen Bildschirm.\n\n## Your hook — everything the page DOES is in it\n`import { useMeldungAbgebenPage } from '@/lib/journey/pages/MeldungAbgeben';` then `const page = useMeldungAbgebenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/MeldungAbgebenView.tsx` with `export default function MeldungAbgebenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`MeldungAbgebenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `umwelt_newsletter`, through `page.entry`\n- `vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail-Adresse“ (required): `<Bound form={page.entry.form} name=… />`\n- `einwilligung` „Ich möchte den Umwelt-Newsletter per E-Mail erhalten.“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- the lead under the heading: „Melden Sie Lärm oder Geruch in drei kurzen Schritten: Was, Wo, Wer.“\n- the sentence above the form: „Möchten Sie den Umwelt-Newsletter erhalten? Dann tragen Sie hier Ihre Daten ein.“\n- the send button: „Meldung absenden“\n- the thanks after the send: „Vielen Dank, Ihre Meldung ist beim Umweltamt eingegangen.“\n- the button for another entry: „Weitere Meldung abgeben“\n- label of `vorname`: „Vorname“\n- label of `nachname`: „Nachname“\n- label of `email`: „E-Mail-Adresse“\n- label of `einwilligung`: „Ich möchte den Umwelt-Newsletter per E-Mail erhalten.“\n- placeholder of `vorname`: „z. B. Anna“\n- placeholder of `nachname`: „z. B. Müller“\n- placeholder of `email`: „name@beispiel.de“\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/MeldungAbgebenView.tsx` must print `check-staging: OK`.\n"
+    },
+    {
+      "slug": "meldekarte",
+      "purpose": "Öffentliche Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen und E-Mail-Adressen.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "columns": [
+            "art",
+            "zeitpunkt",
+            "staerke",
+            "ort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "zeitpunkt",
+                "op": "gte",
+                "value": {
+                  "rel": "today",
+                  "days": -30
+                }
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `meldekarte` — you draw its view\nÖffentliche Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen und E-Mail-Adressen.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Das Umweltamt unserer Kreisstadt möchte Beschwerden über Lärm und Gerüche aus dem Industriegebiet online annehmen. Das Formular muss barrierefrei nach BITV sein (Screenreader, nur Tastatur, verständliche Fehlermeldungen) und auch im dunklen Modus der Plattform gut lesbar, viele ältere Bürger nutzen das. Bitte in drei Schritten: Was – Wo – Wer. Angaben: Art (Lärm oder Geruch), der Zeitpunkt sekundengenau (wir gleichen mit unseren Messstationen ab), die Stärke von 1 bis 5 als Optionsfelder nebeneinander, Ort auf der Karte, Beschreibung; bei Lärm zusätzlich die Lärmquelle (Pflicht), bei Geruch die Geruchsart (Pflicht). Name und E-Mail freiwillig. Wer will, kann sich im selben Formular gleich für unseren Umwelt-Newsletter eintragen, der ist eine eigene Liste. Öffentlich eine Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen; im Amt läuft die Karte auf einem großen Bildschirm.\n\n## Your hook — everything the page DOES is in it\n`import { useMeldekartePage } from '@/lib/journey/pages/Meldekarte';` then `const page = useMeldekartePage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/MeldekarteView.tsx` with `export default function MeldekarteView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`MeldekartePage` and the view models it returns).\n- The reference: `src/components/public/DesignedList.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · ready — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.list` — the records, search and filters, paging; `page.counters` — the counts the plan names.\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- above the heading: „Industriegebiet im Blick“\n- the lead under the heading: „Alle Meldungen zu Lärm und Gerüchen der letzten 30 Tage auf einen Blick, ohne Namen der Melder.“\n- what an empty list says: „In den letzten 30 Tagen wurde nichts gemeldet.“\n- the planned display form of the list: `map` — keep it\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `laerm_und_geruchsmeldung` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/MeldekarteView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "newsletter-eintrag-bereinigen",
+      "purpose": "Läuft beim Anlegen eines Newsletter-Eintrags. Fehlt die Einwilligung, wird der Eintrag gelöscht, damit keine E-Mail-Adresse ohne Zustimmung gespeichert bleibt. Gibt es schon einen früheren Eintrag mit gleicher E-Mail-Adresse, gleichem Vor- und Nachnamen, wird der spätere gelöscht. Der frühere bleibt unverändert."
+    },
+    {
+      "id": "umwelt-newsletter-einwilligung-pruefen",
+      "purpose": "Leert die E-Mail in umwelt_newsletter, wenn „Ich möchte den Umwelt-Newsletter per E-Mail erhalten.“ nicht gesetzt ist (Datenschutz)"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Meldungen und Newsletter-Liste einsehen, durchsuchen und weitergeben",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Liste der Newsletter-Abonnenten als Tabelle",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Auswertung der Meldungen nach Art oder Stärke",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, großformatig für den Bildschirm im Amt",
+      "Anzahl neuer Meldungen je Art",
+      "Neueste Meldungen mit Stärke 4 und 5"
+    ],
+    "hints": [
+      "Die Karte im Amt ist eine Ansicht ohne Menü und aktualisiert sich regelmäßig",
+      "Namen und E-Mail der Melder erscheinen nur intern"
+    ],
+    "views": [
+      {
+        "route": "karte-amt",
+        "label": {
+          "de": "Meldekarte (Bildschirm im Amt)",
+          "en": "Report map (office screen)"
+        },
+        "purpose": "Alle Meldungen der letzten 30 Tage auf einer Karte großformatig im Amt zeigen, mit Art, Zeitpunkt und Stärke, ohne Namen und E-Mail.",
+        "bare": true,
+        "live_seconds": 60,
+        "reads": [
+          {
+            "entity": "laerm_und_geruchsmeldung",
+            "columns": [
+              "art",
+              "zeitpunkt",
+              "staerke",
+              "ort"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": [
+                {
+                  "field": "zeitpunkt",
+                  "op": "gte",
+                  "value": {
+                    "rel": "today",
+                    "days": -30
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "contract": [
+          "Zeigt alle Meldungen, deren Zeitpunkt höchstens 30 Tage zurückliegt, als Markierungen auf der Karte; ältere Meldungen erscheinen nicht.",
+          "Jede Markierung zeigt Art, Zeitpunkt und Stärke; Lärm und Geruch sind farblich und durch ein Symbol unterscheidbar, Stärke 4 und 5 fallen besonders auf.",
+          "Zeigt nie Vorname, Nachname oder E-Mail-Adresse der Melder.",
+          "Lädt die Meldungen jede Minute neu; gibt es in den letzten 30 Tagen keine, erscheint die leere Karte mit dem Hinweis „Keine Meldungen in den letzten 30 Tagen“."
+        ],
+        "shows_marked": "",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "pages": {
+    "en": {
+      "Abonnent anlegen": "Create subscriber",
+      "Dieser Code führt Bürger zum Meldeformular.": "This code takes citizens to the report form.",
+      "Einwilligung liegt vor": "Consent on file",
+      "Geruch": "Odor",
+      "In den letzten 30 Tagen ist keine Meldung eingegangen.": "No reports received in the last 30 days.",
+      "Karte im Amt öffnen": "Open map in office",
+      "Keine starken Meldungen in den letzten 30 Tagen.": "No strong reports in the last 30 days.",
+      "Lärm": "Noise",
+      "Meldung erfassen": "Record report",
+      "Nichts Auffälliges": "Nothing unusual",
+      "Noch keine Anmeldungen.": "No sign-ups yet.",
+      "Ohne Einwilligung": "No consent",
+      "Stärke": "Intensity",
+      "Stärke 4 und 5": "Intensity 4 and 5",
+      "Zuerst prüfen": "Review first",
+      "Zuletzt gemeldet: {0} (Stärke {1}) {2} am {3}.": "Last reported: {0} (intensity {1}) {2} on {3}.",
+      "in 30 Tagen": "in 30 days",
+      "{0} neu in 7 Tagen": "{0} new in 7 days"
+    }
+  },
+  "v": 1
+}
